@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🎵 TEST ÂM THANH - Tết Magic</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0032, #190061, #240090);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+            border: 3px solid #ffd700;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            color: #ffd700;
+            margin-bottom: 30px;
+            font-size: 36px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            background: linear-gradient(45deg, #ffd700, #ff9500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .description {
+            margin-bottom: 40px;
+            line-height: 1.6;
+            color: #ddd;
+            font-size: 18px;
+        }
+        
+        .test-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .test-btn {
+            background: linear-gradient(135deg, var(--color1), var(--color2));
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 250px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .test-btn:active {
+            transform: translateY(0);
+        }
+        
+        #music-btn {
+            --color1: #ffd700;
+            --color2: #ff8c00;
+        }
+        
+        #firework-btn {
+            --color1: #ff4500;
+            --color2: #ff8c00;
+        }
+        
+        .status-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid #444;
+            max-height: 300px;
+            overflow-y: auto;
+            text-align: left;
+        }
+        
+        .status-container h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        #status {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .status-message {
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .status-message.error {
+            border-left-color: #ff4444;
+            background: rgba(255, 68, 68, 0.1);
+        }
+        
+        .status-message.warning {
+            border-left-color: #ffbb33;
+            background: rgba(255, 187, 51, 0.1);
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            border-left: 5px solid #ffd700;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .emoji {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .file-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        
+        .check-icon {
+            color: #4CAF50;
+            font-size: 20px;
+        }
+        
+        .x-icon {
+            color: #ff4444;
+            font-size: 20px;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 KIỂM TRA ÂM THANH TẾT MAGIC 🎵</h1>
+        
+        <div class="description">
+            <p>Trang này giúp bạn kiểm tra âm thanh của trang web Tết Magic 2026.</p>
+            <p>Hãy nhấn các nút bên dưới để kiểm tra từng loại âm thanh.</p>
+        </div>
+        
+        <div class="file-check">
+            <div id="music-file-status">
+                <span class="check-icon">🔍</span>
+                <span>Đang kiểm tra file nhạc nền (nhac.mp3)...</span>
+            </div>
+        </div>
+        
+        <div class="file-check">
+            <div id="firework-file-status">
+                <span class="check-icon">🔍</span>
+                <span>Đang kiểm tra file pháo hoa (fire.mp3)...</span>
+            </div>
+        </div>
+        
+        <div class="test-buttons">
+            <button id="music-btn" class="test-btn" onclick="testMusic()">
+                <span class="emoji">🔈</span>
+                Test Nhạc Nền
+            </button>
+            
+            <button id="firework-btn" class="test-btn" onclick="testFirework()">
+                <span class="emoji">🎆</span>
+                Test Âm Pháo Hoa
+            </button>
+        </div>
+        
+        <div class="status-container">
+            <h3>📋 Kết Quả Kiểm Tra</h3>
+            <div id="status">
+                <div class="status-message">Chào mừng đến với công cụ kiểm tra âm thanh! Nhấn nút để bắt đầu.</div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>📝 Hướng Dẫn Sử Dụng</h3>
+            <ul>
+                <li><strong>Nếu âm thanh không phát:</strong> Hãy thử nhấn nhiều lần vào nút</li>
+                <li><strong>Nếu vẫn không được:</strong> Mở VS Code, chọn "Open with Live Server"</li>
+                <li><strong>Lỗi file không tìm thấy:</strong> Kiểm tra file có trong thư mục images/ không</li>
+                <li><strong>Lỗi CORS:</strong> Luôn chạy qua Live Server, không mở file trực tiếp</li>
+            </ul>
+            <p><strong>💡 Mẹo:</strong> Sau khi test thành công, quay lại trang chính và nhấn "BẬT ÂM THANH NGAY"</p>
+        </div>
+        
+        <div class="footer">
+            <p>Tết Magic 2026 - Final Gold Edition | Kiểm tra âm thanh</p>
+        </div>
+    </div>
+    
+    <!-- Audio elements for testing -->
+    <audio id="test-music" preload="auto">
+        <source src="./images/nhac.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="test-firework" preload="auto">
+        <source src="./images/firework.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Kiểm tra file khi trang tải
+        window.addEventListener('load', function() {
+            console.log("=== KIỂM TRA ÂM THANH TẾT MAGIC ===");
+            
+            // Kiểm tra file nhạc nền
+            checkFileExists('./images/nhac.mp3', 'music-file-status', '🎵 File nhạc nền', 'nhạc nền (nhac.mp3)');
+            
+            // Kiểm tra file pháo hoa
+            checkFileExists('./images/firework.mp3', 'firework-file-status', '🎆 File pháo hoa', 'pháo hoa (firework.mp3)');
+            
+            // Kiểm tra Live Server
+            checkServerType();
+            
+            logStatus("🟢 Trang đã sẵn sàng! Nhấn nút để test âm thanh.", "success");
+        });
+        
+        // Hàm kiểm tra file tồn tại
+        function checkFileExists(filePath, elementId, fileLabel, fileName) {
+            const element = document.getElementById(elementId);
+            
+            fetch(filePath, { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        element.innerHTML = `<span class="check-icon">✅</span> ${fileLabel} <strong>${fileName}</strong> tìm thấy!`;
+                        element.parentElement.style.background = 'rgba(76, 175, 80, 0.2)';
+                        console.log(`✅ ${fileLabel} found`);
+                    } else {
+                        element.innerHTML = `<span class="x-icon">❌</span> ${fileLabel} <strong>${fileName}</strong> KHÔNG tìm thấy!`;
+                        element.parentElement.style.background = 'rgba(255, 68, 68, 0.2)';
+                        console.error(`❌ ${fileLabel} not found`);
+                    }
+                })
+                .catch(error => {
+                    element.innerHTML = `<span class="x-icon">❌</span> ${fileLabel} <strong>${fileName}</strong> lỗi khi kiểm tra!`;
+                    element.parentElement.style.background = 'rgba(255, 68, 68, 0.2)';
+                    console.error(`❌ Error checking ${fileLabel}:`, error);
+                });
+        }
+        
+        // Kiểm tra loại server
+        function checkServerType() {
+            if (window.location.protocol === 'file:') {
+                logStatus("⚠️ ĐANG CHẠY TỪ FILE (file://) - Có thể gặp lỗi CORS!", "warning");
+                logStatus("💡 Hãy mở VS Code và chọn 'Open with Live Server'", "warning");
+            } else if (window.location.hostname === 'localhost') {
+                logStatus("✅ Đang chạy qua Live Server - Tốt!", "success");
+            } else {
+                logStatus("🌐 Đang chạy qua web server", "success");
+            }
+        }
+        
+        // Hàm log status
+        function logStatus(msg, type = "info") {
+            const statusDiv = document.getElementById('status');
+            const time = new Date().toLocaleTimeString();
+            
+            let className = "status-message";
+            if (type === "error") className += " error";
+            if (type === "warning") className += " warning";
+            if (type === "success") className += " success";
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = className;
+            messageDiv.innerHTML = `<strong>${time}:</strong> ${msg}`;
+            
+            statusDiv.appendChild(messageDiv);
+            statusDiv.scrollTop = statusDiv.scrollHeight;
+            
+            console.log(msg);
+        }
+        
+        // Test nhạc nền
+        function testMusic() {
+            const music = document.getElementById('test-music');
+            logStatus("🔈 Đang thử phát nhạc nền...", "info");
+            
+            // Kiểm tra file tồn tại
+            fetch('./images/nhac.mp3', { method: 'HEAD' })
+                .then(response => {
+                    if (!response.ok) {
+                        logStatus("❌ File nhạc nền không tìm thấy!", "error");
+                        logStatus("💡 Kiểm tra file nhac.mp3 có trong thư mục images/ không", "error");
+                        return;
+                    }
+                    
+                    // Thử phát nhạc
+                    music.volume = 0.5;
+                    music.currentTime = 0;
+                    
+                    music.play().then(() => {
+                        logStatus("✅ Nhạc nền phát thành công!", "success");
+                        logStatus("🎶 Âm thanh đang phát... (3 giây)", "success");
+                        
+                        // Tự động dừng sau 3 giây
+                        setTimeout(() => {
+                            music.pause();
+                            music.currentTime = 0;
+                            logStatus("⏹️ Đã dừng nhạc nền", "info");
+                        }, 3000);
+                        
+                    }).catch(err => {
+                        logStatus(`❌ Lỗi phát nhạc: ${err.message}`, "error");
+                        logStatus("💡 Hãy thử: 1) Nhấn lại nút 2) Chạy qua Live Server 3) Cho phép âm thanh trên trình duyệt", "error");
+                    });
+                })
+                .catch(error => {
+                    logStatus(`❌ Lỗi kiểm tra file nhạc: ${error.message}`, "error");
+                });
+        }
+        
+        // Test âm pháo hoa
+        function testFirework() {
+            const sound = document.getElementById('test-firework');
+            logStatus("🎆 Đang thử phát âm pháo hoa...", "info");
+            
+            // Kiểm tra file tồn tại
+            fetch('./images/firework.mp3', { method: 'HEAD' })
+                .then(response => {
+                    if (!response.ok) {
+                        logStatus("❌ File âm pháo hoa không tìm thấy!", "error");
+                        logStatus("💡 Kiểm tra file firework.mp3 có trong thư mục images/ không", "error");
+                        return;
+                    }
+                    
+                    // Thử phát âm thanh
+                    sound.volume = 0.3;
+                    sound.currentTime = 0;
+                    
+                    sound.play().then(() => {
+                        logStatus("✅ Âm pháo hoa phát thành công!", "success");
+                        logStatus("💥 Âm thanh pháo hoa vang lên!", "success");
+                        
+                    }).catch(err => {
+                        logStatus(`❌ Lỗi phát âm pháo hoa: ${err.message}`, "error");
+                        logStatus("💡 Hãy thử: 1) Nhấn lại nút 2) Chạy qua Live Server", "error");
+                    });
+                })
+                .catch(error => {
+                    logStatus(`❌ Lỗi kiểm tra file pháo hoa: ${error.message}`, "error");
+                });
+        }
+        
+        // Thêm hiệu ứng cho nút
+        document.querySelectorAll('.test-btn').forEach(btn => {
+            btn.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            btn.addEventListener('mouseup', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
